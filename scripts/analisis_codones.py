@@ -77,3 +77,32 @@ for feature in registro.features:
 
             for codon, cantidad in conteo.most_common(5):
                 print(codon, cantidad)
+
+# Calculo de frecuencias relativas de codones
+
+frecuencias_relativas = {}
+
+for gen, conteo in resultados_codones.items():
+
+    total = sum(conteo.values())
+
+    frecuencias_relativas[gen] = {}
+
+    for codon in codones:
+
+        cantidad = conteo.get(codon, 0)
+
+        frecuencia = (cantidad / total) * 100 if total else 0
+
+        frecuencias_relativas[gen][codon] = frecuencia
+
+    print("\nFrecuencias relativas de:", gen)
+
+    for codon, cantidad in conteo.most_common(5):
+
+        frecuencia = frecuencias_relativas[gen][codon]
+
+        print(f"{codon}: {frecuencia:.2f}%")
+
+    print("Suma de frecuencias:",
+          round(sum(frecuencias_relativas[gen].values()), 2))
