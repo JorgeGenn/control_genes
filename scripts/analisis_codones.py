@@ -106,3 +106,43 @@ for gen, conteo in resultados_codones.items():
 
     print("Suma de frecuencias:",
           round(sum(frecuencias_relativas[gen].values()), 2))
+
+# Exportacion de resultados a CSV
+
+import csv
+from pathlib import Path
+
+# Crear la carpeta de datos si no existe
+Path("data").mkdir(exist_ok=True)
+
+# Crear el archivo CSV
+with open("data/frecuencia_codones.csv", "w",
+          newline="", encoding="utf-8") as archivo:
+
+    escritor = csv.writer(archivo)
+
+    # Encabezados de la tabla
+    escritor.writerow([
+        "Gen",
+        "Codon",
+        "Recuento",
+        "Frecuencia_porcentual"
+    ])
+
+    # Escribir los resultados de cada gen
+    for gen, conteo in resultados_codones.items():
+
+        for codon in codones:
+
+            cantidad = conteo.get(codon, 0)
+            frecuencia = frecuencias_relativas[gen][codon]
+
+            escritor.writerow([
+                gen,
+                codon,
+                cantidad,
+                round(frecuencia, 4)
+            ])
+
+print("\nArchivo CSV generado correctamente:")
+print("data/frecuencia_codones.csv")
