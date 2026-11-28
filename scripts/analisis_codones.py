@@ -38,3 +38,42 @@ for feature in registro.features:
             print("\nGen:", gen)
             print("Longitud:", len(secuencia), "pb")
             print("Primeros 30 nucleotidos:", secuencia[:30])
+
+# Conteo de codones por gen
+
+from collections import Counter
+
+resultados_codones = {}
+
+for feature in registro.features:
+
+    if feature.type == "CDS":
+
+        gen = feature.qualifiers.get("gene", [""])[0]
+
+        if gen in genes_interes:
+
+            secuencia = str(feature.extract(registro.seq)).upper()
+
+            # Ajustar el marco de lectura
+            inicio = int(feature.qualifiers.get("codon_start", ["1"])[0]) - 1
+            secuencia = secuencia[inicio:]
+
+            # Dividir la secuencia en codones
+            tripletes = [
+                secuencia[i:i+3]
+                for i in range(0, len(secuencia)-2, 3)
+            ]
+
+            # Contar los codones validos
+            conteo = Counter(c for c in tripletes if c in codones)
+
+            resultados_codones[gen] = conteo
+
+            print("\nAnalisis de codones de:", gen)
+            print("Total de codones validos:", sum(conteo.values()))
+            print("Tripletes ambiguos:", len(tripletes) - sum(conteo.values()))
+            print("Cinco codones mas frecuentes:")
+
+            for codon, cantidad in conteo.most_common(5):
+                print(codon, cantidad)
