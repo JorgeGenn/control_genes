@@ -146,3 +146,62 @@ with open("data/frecuencia_codones.csv", "w",
 
 print("\nArchivo CSV generado correctamente:")
 print("data/frecuencia_codones.csv")
+
+# Generacion del mapa de calor de codones
+
+import matplotlib.pyplot as plt
+
+# Crear carpeta de resultados
+Path("resultados").mkdir(exist_ok=True)
+
+# Obtener los genes analizados
+genes = list(frecuencias_relativas.keys())
+
+# Construir la matriz de frecuencias
+matriz = [
+    [frecuencias_relativas[gen][codon] for codon in codones]
+    for gen in genes
+]
+
+# Crear la figura
+fig, ax = plt.subplots(figsize=(22, 5))
+
+# Generar mapa de calor
+imagen = ax.imshow(
+    matriz,
+    cmap="YlGnBu",
+    aspect="auto",
+    vmin=0
+)
+
+# Etiquetas de los ejes
+ax.set_xticks(range(len(codones)))
+ax.set_xticklabels(codones, rotation=90, fontsize=9)
+
+ax.set_yticks(range(len(genes)))
+ax.set_yticklabels(genes)
+
+ax.set_xlabel("Codones")
+ax.set_ylabel("Genes")
+
+ax.set_title(
+    "Frecuencia relativa de codones del sistema lac - J01636.1"
+)
+
+# Agregar escala de colores
+barra = fig.colorbar(imagen, ax=ax)
+barra.set_label("Frecuencia relativa (%)")
+
+# Ajustar y guardar la figura
+plt.tight_layout()
+
+plt.savefig(
+    "resultados/mapa_calor_codones.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.close(fig)
+
+print("\nMapa de calor generado correctamente:")
+print("resultados/mapa_calor_codones.png")
