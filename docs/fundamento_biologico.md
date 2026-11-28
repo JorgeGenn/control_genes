@@ -1,60 +1,68 @@
-# Fundamento biologico del operon lac
+# Fundamento biológico del operón lac
 
-## 1. Introduccion
+## 1. Función molecular de los genes
 
-La regulacion de la expresion genica permite a los organismos responder a cambios en las condiciones ambientales. En bacterias, los operones constituyen un mecanismo mediante el cual varios genes relacionados funcionalmente pueden regularse de manera coordinada.
+| Gen | Producto génico | Función biológica |
+|---|---|---|
+| lacI | Represor LacI | Regula negativamente la transcripción mediante su unión al operador. |
+| lacZ | Beta-galactosidasa | Cataliza la hidrólisis de la lactosa y participa en la formación de alolactosa. |
+| lacY | Permeasa | Facilita el transporte de lactosa al interior de la célula. |
+| lacA | Tiogalactósido transacetilasa | Participa en la acetilación de determinados galactósidos. |
 
-El operon lac de Escherichia coli es uno de los modelos clasicos para estudiar la regulacion de la expresion genica en organismos procariotas. Su funcion esta relacionada con el transporte y metabolismo de la lactosa.
+El gen lacI se transcribe independientemente de los genes estructurales lacZ, lacY y lacA.
+- Presencia de un gen.
 
-## 2. Organización del operón lac
+## 2. Mecanismos de regulación molecular
 
-El sistema de regulación de la lactosa incluye genes estructurales y elementos reguladores que permiten controlar su expresión.
-
-| Componente | Función biológica |
-|---|---|
-| lacI | Codifica la proteína represora LacI. |
-| Promotor | Región de unión de la ARN polimerasa para iniciar la transcripción. |
-| Operador | Secuencia de ADN reconocida por la proteína represora. |
-| lacZ | Codifica la beta-galactosidasa, involucrada en la hidrólisis de la lactosa. |
-| lacY | Codifica la permeasa, que facilita el transporte de lactosa al interior celular. |
-| lacA | Codifica la tiogalactósido transacetilasa. |
-| Terminador | Región relacionada con la finalización de la transcripción. |
-
-El gen lacI posee su propia regulación transcripcional y no forma parte del ARN mensajero policistrónico de lacZ, lacY y lacA.
-
-## 3. Mecanismo de regulación
+### Regulación negativa
 
 En ausencia de lactosa, la proteína represora LacI se une al operador e inhibe la transcripción de los genes estructurales.
 
-Cuando existe lactosa disponible, parte de esta se convierte en alolactosa, una molécula inductora que se une al represor y disminuye su afinidad por el operador.
+En presencia de lactosa, la alolactosa actúa como inductor, disminuyendo la afinidad del represor por el operador y favoreciendo la transcripción.
 
-La expresión del operón también depende de la disponibilidad de glucosa. Cuando la concentración de glucosa es baja, el complejo CAP-AMPc favorece la transcripción.
+### Regulación positiva
 
-Por lo tanto, la expresión del operón lac es favorecida especialmente cuando existe lactosa disponible y la concentración de glucosa es baja.
+Cuando la concentración de glucosa es baja, aumenta la disponibilidad de AMPc, favoreciendo la formación del complejo CAP-AMPc. Este complejo facilita el inicio de la transcripción mediante su interacción con la región reguladora.
 
-## 4. Importancia del análisis bioinformático
+## 3. Expresión génica según las condiciones ambientales
 
-Las herramientas bioinformáticas permiten representar gráficamente la organización de los genes, identificar regiones reguladoras y estudiar características de las secuencias de ADN.
+| Disponibilidad de lactosa | Disponibilidad de glucosa | Expresión esperada |
+|---|---|---|
+| Ausente | Alta | Reprimida |
+| Ausente | Baja | Reprimida |
+| Presente | Alta | Baja |
+| Presente | Baja | Alta |
 
-En este proyecto se utilizan Python y R para explorar:
+## 4. Implicaciones funcionales de las variaciones estructurales
 
-- La organización y orientación de los genes.
-- Las anotaciones genómicas.
-- Los sitios de restricción.
-- El contenido de guanina y citosina (% GC).
-- La asimetría composicional GC skew.
-- La similitud estructural entre diferentes organismos.
+Las diferencias en la arquitectura genética pueden tener consecuencias sobre la regulación y el metabolismo bacteriano.
 
-## 5. Comparación entre organismos
+| Alteración genética | Posible consecuencia biológica |
+|---|---|
+| Mutación en lacI | Alteración del control transcripcional. |
+| Pérdida de funcionalidad de lacZ | Disminución de la capacidad de hidrolizar lactosa. |
+| Interrupción de lacY | Reducción de la eficiencia del transporte de lactosa. |
+| Ausencia de lacA | Alteración de la acetilación de determinados galactósidos. |
+| Modificación del promotor | Cambios en la eficiencia de la transcripción. |
+| Modificación del operador | Alteración de la interacción con el represor. |
 
-La comparación de la arquitectura genómica permite explorar diferencias en la presencia, ausencia, orientación y organización de los genes relacionados con el metabolismo de la lactosa.
+## 5. Interpretación biológica de la comparación entre organismos
 
-Estas diferencias pueden servir para formular hipótesis sobre conservación funcional y reorganización genómica.
+La conservación de genes entre organismos puede sugerir similitudes funcionales. Sin embargo, la presencia de un gen no garantiza su expresión ni la funcionalidad de la proteína codificada.
 
-Sin embargo, los valores comparativos incluidos en este proyecto requieren validación mediante registros genómicos y análisis de secuencias antes de interpretarse como evidencia de relaciones evolutivas.
+Asimismo, las diferencias en la orientación, organización o integridad de los genes pueden representar mecanismos alternativos de regulación y adaptación metabólica.
 
-## 6. Relevancia del proyecto
+Por esta razón, es importante distinguir entre:
 
-El proyecto integra conceptos de biología molecular, programación científica y bioinformática, utilizando el operón lac como modelo para comprender la regulación génica y la representación computacional de secuencias biológicas.
+- Presencia de un gen.
+- Integridad de su secuencia.
+- Expresión génica.
+- Funcionalidad de la proteína.
+- Capacidad metabólica del organismo.
 
-Las fuentes de consulta se encuentran en el archivo [Referencias bibliográficas](referencias.md).
+La comparación estructural constituye un punto de partida para formular hipótesis biológicas que posteriormente pueden evaluarse mediante análisis de secuencias y estudios funcionales.
+
+## 6. Referencias bibliográficas
+
+- Jacob, F., & Monod, J. (1961). Genetic regulatory mechanisms in the synthesis of proteins. Journal of Molecular Biology, 3(3), 318–356. https://doi.org/10.1016/S0022-2836(61)80072-7
+- OpenStax. Biology 2e. Prokaryotic Gene Regulation. https://openstax.org/books/biology-2e/pages/16-2-prokaryotic-gene-regulation
