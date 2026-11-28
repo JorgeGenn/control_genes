@@ -1,5 +1,5 @@
 
-# RECONSTRUCCIÓN DE SIMILITUD ARQUITECTÓNICA DEL OPERÓN LAC EN R
+# RECONSTRUCCIÓN DE SIMILITUD ARQUITECTÓNICA DEL OPERÓN LAC Con resultados Empiricos obtenidos de la prueba en Python
 
 # 1. CARGA DE LIBRERÍAS
 library(cluster) # Incluido en R base; provee daisy() para matrices con variables mixtas
