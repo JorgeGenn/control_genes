@@ -1,6 +1,8 @@
 ---
 title: "Genes"
-author: "Jorge Hurtado Soriano"
+author: 
+  - "Jorge Hurtado Soriano"
+  - "Javier Alejandro Villegas Aguilar"
 date: "2026-11-27"
 output: html_document
 ---
