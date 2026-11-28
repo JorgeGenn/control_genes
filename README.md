@@ -1,5 +1,9 @@
 # Visualización del operón *lac*
 
+[![Language](https://img.shields.io/badge/Language-Python%203.14-3776AB)](#)
+[![Notebook](https://img.shields.io/badge/Notebook-Jupyter-F37626)](#)
+[![IDE](https://img.shields.io/badge/IDE-VS%20Code-007ACC)](#)
+
 Proyecto para representar gráficamente secuencias de ADN y la organización del operón *lac* con Python, junto con un proyecto de R (R Markdown y `renv`).
 
 ## Propósito
