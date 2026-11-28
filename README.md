@@ -4,28 +4,94 @@
 [![Notebook](https://img.shields.io/badge/Notebook-Jupyter-F37626)](#)
 [![IDE](https://img.shields.io/badge/IDE-VS%20Code-007ACC)](#)
 
-Proyecto para representar gráficamente secuencias de ADN y la organización del operón *lac* con Python, junto con un proyecto de R (R Markdown y `renv`).
+Proyecto para visualizar y caracterizar secuencias de ADN y la organización del operón lac mediante Python y R, integrando análisis de arquitectura genómica, composición nucleotídica, distribución de codones y comparación entre organismos.
 
 ## Propósito
 
-Mostrar de forma visual cómo se organizan los genes y las regiones reguladoras en una secuencia, usando como ejemplo el operón *lac* de *Escherichia coli*.
+Mostrar de forma visual cómo se organizan los genes y las regiones reguladoras en una secuencia de ADN, así como caracterizar sus propiedades nucleotídicas y regiones codificantes, utilizando como modelo el operón lac de Escherichia coli.
 
-## Objetivos
+# Fundamento biológico del operón lac
+
+## 1. Introducción
+
+La regulación de la expresión génica permite a los organismos responder a cambios en las condiciones ambientales. En bacterias, los operones constituyen un mecanismo mediante el cual varios genes relacionados funcionalmente pueden regularse de manera coordinada.
+
+El operón lac de Escherichia coli es uno de los modelos clásicos para estudiar la regulación de la expresión génica en organismos procariotas. Su función está relacionada con el transporte y metabolismo de la lactosa.
+
+## 2. Organización del operón lac
+
+El sistema de regulación de la lactosa incluye genes estructurales y elementos reguladores que permiten controlar su expresión.
+
+| Componente | Función biológica |
+|---|---|
+| lacI | Codifica la proteína represora LacI. |
+| Promotor | Región de unión de la ARN polimerasa para iniciar la transcripción. |
+| Operador | Secuencia de ADN reconocida por la proteína represora. |
+| lacZ | Codifica la beta-galactosidasa, involucrada en la hidrólisis de la lactosa. |
+| lacY | Codifica la permeasa, que facilita el transporte de lactosa al interior celular. |
+| lacA | Codifica la tiogalactósido transacetilasa. |
+| Terminador | Región relacionada con la finalización de la transcripción. |
+
+El gen lacI posee su propia regulación transcripcional y no forma parte del ARN mensajero policistrónico de lacZ, lacY y lacA.
+
+## 3. Mecanismo de regulación
+
+En ausencia de lactosa, la proteína represora LacI se une al operador e inhibe la transcripción de los genes estructurales.
+
+Cuando existe lactosa disponible, parte de esta se convierte en alolactosa, una molécula inductora que se une al represor y disminuye su afinidad por el operador.
+
+La expresión del operón también depende de la disponibilidad de glucosa. Cuando la concentración de glucosa es baja, el complejo CAP-AMPc favorece la transcripción.
+
+Por lo tanto, la expresión del operón lac es favorecida especialmente cuando existe lactosa disponible y la concentración de glucosa es baja.
+
+## 4. Importancia del análisis bioinformático
+
+Las herramientas bioinformáticas permiten representar gráficamente la organización de los genes, identificar regiones reguladoras y estudiar características de las secuencias de ADN.
+
+En este proyecto se utilizan Python y R para explorar:
+
+- La organización y orientación de los genes.
+- Las anotaciones genómicas.
+- Los sitios de restricción.
+- El contenido de guanina y citosina (% GC).
+- La asimetría composicional GC skew.
+- La similitud estructural entre diferentes organismos.
+
+## 5. Comparación entre organismos
+
+La comparación de la arquitectura genómica permite explorar diferencias en la presencia, ausencia, orientación y organización de los genes relacionados con el metabolismo de la lactosa.
+
+Estas diferencias pueden servir para formular hipótesis sobre conservación funcional y reorganización genómica.
+
+Sin embargo, los valores comparativos incluidos en este proyecto requieren validación mediante registros genómicos y análisis de secuencias antes de interpretarse como evidencia de relaciones evolutivas.
+
+## 6. Relevancia del proyecto
+
+El proyecto integra conceptos de biología molecular, programación científica y bioinformática, utilizando el operón lac como modelo para comprender la regulación génica y la representación computacional de secuencias biológicas.
+
+Las fuentes de consulta se encuentran en el archivo [Referencias bibliográficas](referencias.md).
 
 - Graficar una secuencia de ejemplo con genes en ambas orientaciones.
 - Representar el operón *lac* (`lacI`, promotor, `lacZ`, `lacY`, `lacA` y terminador).
 - Analizar el registro [J01636.1 de NCBI](https://www.ncbi.nlm.nih.gov/nuccore/J01636.1): anotaciones, sitios de restricción (EcoRI, BamHI, HindIII, PstI), % GC y GC skew.
 - Comparar esquemáticamente el operón entre varios organismos.
+- Caracterizar la distribución de codones en las regiones codificantes de lacI, lacZ, lacY y lacA mediante el cálculo de frecuencias absolutas y relativas.
 
 ## Contenido
 
 | Archivo | Descripción |
 |---|---|
-| `visual_secuen.ipynb` | Cuaderno de Jupyter con las visualizaciones |
-| `Genes.Rmd` | Informe en R Markdown (por ahora contiene la plantilla de ejemplo) |
-| `Genes.R` | Script de R (pendiente de desarrollar) |
-| `renv.lock`, `renv/` | Versiones de los paquetes de R |
-| `LICENSE` | Licencia GPL-3.0 |
+| visual_secuen.ipynb | Cuaderno de Jupyter con las visualizaciones y análisis genómicos |
+| Genes.Rmd | Informe en R Markdown |
+| ArquitecturaLAC.R | Análisis de similitud estructural del operón lac |
+| operon_lac.gb | Registro GenBank J01636.1 de NCBI |
+| scripts/analisis_codones.py | Caracterización de las frecuencias de codones |
+| data/frecuencia_codones.csv | Frecuencias absolutas y relativas de codones por gen |
+| resultados/mapa_calor_codones.png | Visualización de la distribución de codones |
+| docs/fundamento_biologico.md | Regulación molecular y funciones de los genes |
+| docs/descripcion_datos.md | Metodología e interpretación de las regiones codificantes |
+| renv.lock, renv/ | Versiones de los paquetes de R |
+| LICENSE | Licencia GPL-3.0 |
 
 ## Instrucciones de uso
 
