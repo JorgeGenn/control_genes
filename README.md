@@ -88,16 +88,18 @@ Las fuentes de consulta se encuentran en el archivo [Referencias bibliográficas
 
 | Archivo | Descripción |
 |---|---|
-| visual_secuen.ipynb | Cuaderno de Jupyter con las visualizaciones y análisis genómicos |
-| ArquitecturaLAC.R | Análisis de similitud estructural del operón lac |
-| operon_lac.gb | Registro GenBank J01636.1 de NCBI |
-| scripts/analisis_codones.py | Caracterización de las frecuencias de codones |
-| data/frecuencia_codones.csv | Frecuencias absolutas y relativas de codones por gen |
-| resultados/mapa_calor_codones.png | Visualización de la distribución de codones |
-| docs/fundamento_biologico.md | Regulación molecular y funciones de los genes |
-| docs/descripcion_datos.md | Metodología e interpretación de las regiones codificantes |
-| renv.lock, renv/ | Versiones de los paquetes de R |
-| LICENSE | Licencia GPL-3.0 |
+| `scripts/visual_secuen.ipynb` | Cuaderno de Jupyter con las visualizaciones y análisis genómicos |
+| `scripts/ArquitecturaLAC.R` | Análisis de similitud estructural del operón *lac* *(verifica si está dentro de `scripts/`)* |
+| `cache_refseq/operon_lac.gb` | Registro GenBank J01636.1 de NCBI |
+| `scripts/analisis_codones.py` | Caracterización de las frecuencias de codones |
+| `data/frecuencia_codones.csv` | Frecuencias absolutas y relativas de codones por gen |
+| `data/matriz_arquitectura_lac.csv` | Matriz de similitud estructural comparativa entre organismos |
+| `resultados/mapa_calor_codones.png` | Visualización de la distribución de codones |
+| `resultados/mapa_operon_lac.png` | Esquema gráfico de la arquitectura del operón *lac* |
+| `docs/fundamento_biologico.md` | Regulación molecular y funciones de los genes |
+| `docs/descripcion_datos.md` | Metodología e interpretación de las regiones codificantes |
+| `renv.lock`, `renv/` | Versiones de los paquetes de R |
+| `LICENSE` | Licencia GPL-3.0 |
 
 ## Instrucciones de uso
 
@@ -119,7 +121,7 @@ pip install jupyter matplotlib biopython pandas numpy dna_features_viewer
 Abre el cuaderno:
 
 ```bash
-jupyter notebook visual_secuen.ipynb
+jupyter notebook scripts/visual_secuen.ipynb
 ```
 
 Notas:
