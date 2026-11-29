@@ -1,8 +1,15 @@
 # Visualización del operón *lac*
 
 [![Language](https://img.shields.io/badge/Language-Python%203.14-3776AB)](#)
+[![Language](https://img.shields.io/badge/Language-R-276DC3)](#)
 [![Notebook](https://img.shields.io/badge/Notebook-Jupyter-F37626)](#)
 [![IDE](https://img.shields.io/badge/IDE-VS%20Code-007ACC)](#)
+[![Library](https://img.shields.io/badge/Package-Matplotlib-11557C)](#)
+[![Library](https://img.shields.io/badge/Package-Biopython-4B8BBE)](#)
+[![Library](https://img.shields.io/badge/Package-Pandas-150458)](#)
+[![Library](https://img.shields.io/badge/Package-NumPy-013243)](#)
+[![Library](https://img.shields.io/badge/Package-dna__features__viewer-2E8B57)](#)
+
 
 Proyecto para visualizar y caracterizar secuencias de ADN y la organización del operón lac mediante Python y R, integrando análisis de arquitectura genómica, composición nucleotídica, distribución de codones y comparación entre organismos.
 
@@ -82,7 +89,6 @@ Las fuentes de consulta se encuentran en el archivo [Referencias bibliográficas
 | Archivo | Descripción |
 |---|---|
 | visual_secuen.ipynb | Cuaderno de Jupyter con las visualizaciones y análisis genómicos |
-| Genes.Rmd | Informe en R Markdown |
 | ArquitecturaLAC.R | Análisis de similitud estructural del operón lac |
 | operon_lac.gb | Registro GenBank J01636.1 de NCBI |
 | scripts/analisis_codones.py | Caracterización de las frecuencias de codones |
@@ -107,7 +113,7 @@ cd control_genes
 Instala las dependencias:
 
 ```bash
-pip install jupyter matplotlib biopython dna_features_viewer
+pip install jupyter matplotlib biopython pandas numpy dna_features_viewer
 ```
 
 Abre el cuaderno:
@@ -126,11 +132,10 @@ Notas:
 
 1. Abre `control_genes.Rproj` en RStudio.
 2. Ejecuta `renv::restore()` en la consola.
-3. Abre `Genes.Rmd` y pulsa **Knit**.
 
 ## Limitaciones
 
-Las coordenadas del esquema del operón y los valores de identidad y % GC de la comparación entre organismos están escritos directamente en el código; el cuaderno no los calcula. Deben verificarse con fuentes antes de usarse como resultados.
+Las coordenadas del esquema del operón y los valores de identidad y % GC de la comparación entre organismos están escritos directamente en el código; el cuaderno no los calcula. Deben verificarse con fuentes antes de usarse como resultados.  (validar esta parte porfavor ya se mejoro)
 
 ## Enlaces
 
