@@ -17,10 +17,10 @@ print(codones)
 
 from Bio import SeqIO
 
-registro = SeqIO.read("operon_lac.gb", "genbank")
+registro = SeqIO.read("cache_refseq/operon_lac.gb", "genbank")
 
 # Genes de interes
-genes_interes = ("cache_refseq/operon_lac.gb","genbank")
+genes_interes = ["lacI", "lacZ", "lacY", "lacA"]
 
 print("\nRegistro analizado:", registro.id)
 
@@ -206,6 +206,3 @@ plt.close(fig)
 print("\nMapa de calor generado correctamente:")
 print("resultados/mapa_calor_codones.png")
 
-- [Tabla de frecuencias](../data/frecuencia_codones.csv)
-- [Mapa de calor](../resultados/mapa_calor_codones.png)
-- [Fundamento biológico](fundamento_biologico.md)
