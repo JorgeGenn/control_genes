@@ -89,7 +89,7 @@ Las fuentes de consulta se encuentran en el archivo [Referencias bibliográficas
 | Archivo | Descripción |
 |---|---|
 | `scripts/visual_secuen.ipynb` | Cuaderno de Jupyter con las visualizaciones y análisis genómicos |
-| `scripts/ArquitecturaLAC.R` | Análisis de similitud estructural del operón *lac* *(verifica si está dentro de `scripts/`)* |
+| `scripts/ArquitecturaLAC.R`, `scripts/NCBI_arbol_fasta.R` | Análisis de similitud estructural del operón *lac*|
 | `cache_refseq/operon_lac.gb` | Registro GenBank J01636.1 de NCBI |
 | `scripts/analisis_codones.py` | Caracterización de las frecuencias de codones |
 | `data/frecuencia_codones.csv` | Frecuencias absolutas y relativas de codones por gen |
@@ -134,6 +134,7 @@ Notas:
 
 1. Abre `control_genes.Rproj` en RStudio.
 2. Ejecuta `renv::restore()` en la consola.
+3. Abre y ejecuta `scripts/ArquitecturaLAC.R`, `scripts/NCBI_arbol_fasta.R`
 
 ## Limitaciones
 
