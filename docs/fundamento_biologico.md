@@ -10,7 +10,6 @@
 | lacA | Tiogalactósido transacetilasa | Participa en la acetilación de determinados galactósidos. |
 
 El gen lacI se transcribe independientemente de los genes estructurales lacZ, lacY y lacA.
-- Presencia de un gen.
 
 ## 2. Mecanismos de regulación molecular
 
