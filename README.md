@@ -111,6 +111,17 @@ Analizar la arquitectura genómica, composición nucleotídica y evolución mole
 | `renv.lock`, `renv/`,`.Rprofile`| Versiones de los paquetes de R |
 | `LICENSE` | Licencia GPL-3.0 |
 
+## Versiones
+
+| Herramienta | Versión | Fuente |
+|---|---|---|
+| Python | 3.14.4 | Metadatos del cuaderno |
+| R | 4.6.2 | `renv.lock` |
+| ape | 5.8-1 | `renv.lock` |
+| cluster | 2.1.8.3 | `renv.lock` |
+| rentrez | 1.2.4 | `renv.lock` |
+| Biostrings | 2.82.0 | `renv.lock` |
+| DECIPHER | 3.10.0 | `renv.lock` |
 ## Instrucciones de uso
 
 ### Clonar el repositorio
@@ -149,7 +160,9 @@ Notas:
 
 ## Limitaciones
 
-Las coordenadas del esquema del operón y los valores de identidad y % GC de la comparación entre organismos están escritos directamente en el código; el cuaderno no los calcula. Deben verificarse con fuentes antes de usarse como resultados.  (validar esta parte porfavor ya se mejoro)
+- El cuaderno incluye un análisis que calcula el % GC y la identidad proteica a partir de registros de NCBI.
+- El esquema inicial del operón y las primeras comparaciones entre organismos conservan coordenadas y valores escritos en el código.
+- `scripts/ArquitecturaLAC.R` usa valores escritos a mano que no coinciden con `data/matriz_arquitectura_lac.csv`; sus resultados están pendientes de actualizar y validar.
 
 ## Enlaces
 
