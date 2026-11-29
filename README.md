@@ -76,7 +76,7 @@ Sin embargo, los valores comparativos incluidos en este proyecto requieren valid
 
 El proyecto integra conceptos de biología molecular, programación científica y bioinformática, utilizando el operón lac como modelo para comprender la regulación génica y la representación computacional de secuencias biológicas.
 
-Las fuentes de consulta se encuentran en el archivo [Referencias bibliográficas](referencias.md).
+Las fuentes de consulta se encuentran en el archivo [Referencias bibliográficas](docs/referencias.md).
 
 - Graficar una secuencia de ejemplo con genes en ambas orientaciones.
 - Representar el operón *lac* (`lacI`, promotor, `lacZ`, `lacY`, `lacA` y terminador).
