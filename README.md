@@ -89,7 +89,8 @@ Las fuentes de consulta se encuentran en el archivo [Referencias bibliográficas
 | Archivo | Descripción |
 |---|---|
 | `scripts/visual_secuen.ipynb` | Cuaderno de Jupyter con las visualizaciones y análisis genómicos |
-| `scripts/ArquitecturaLAC.R`, `scripts/NCBI_arbol_fasta.R` | Análisis de similitud estructural del operón *lac*|
+| `scripts/ArquitecturaLAC.R`| Análisis de similitud estructural del operón *lac*|
+| `scripts/NCBI_arbol_fasta.R` | Script en R para recuperación de secuencias FASTA y análisis filogenético |
 | `cache_refseq/operon_lac.gb` | Registro GenBank J01636.1 de NCBI |
 | `scripts/analisis_codones.py` | Caracterización de las frecuencias de codones |
 | `data/frecuencia_codones.csv` | Frecuencias absolutas y relativas de codones por gen |
@@ -98,7 +99,8 @@ Las fuentes de consulta se encuentran en el archivo [Referencias bibliográficas
 | `resultados/mapa_operon_lac.png` | Esquema gráfico de la arquitectura del operón *lac* |
 | `docs/fundamento_biologico.md` | Regulación molecular y funciones de los genes |
 | `docs/descripcion_datos.md` | Metodología e interpretación de las regiones codificantes |
-| `renv.lock`, `renv/` | Versiones de los paquetes de R |
+| `control_genes.Rproj` | Archivo de configuración del proyecto en RStudio |
+| `renv.lock`, `renv/`,`.Rprofile`| Versiones de los paquetes de R |
 | `LICENSE` | Licencia GPL-3.0 |
 
 ## Instrucciones de uso
@@ -122,6 +124,7 @@ Abre el cuaderno:
 
 ```bash
 jupyter notebook scripts/visual_secuen.ipynb
+python scripts/analisis_codones.py
 ```
 
 Notas:
