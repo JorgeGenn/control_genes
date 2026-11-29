@@ -78,6 +78,14 @@ El proyecto integra conceptos de biología molecular, programación científica 
 
 Las fuentes de consulta se encuentran en el archivo [Referencias bibliográficas](docs/referencias.md).
 
+## 7. Objetivos
+
+### Objetivo General
+
+Analizar la arquitectura genómica, composición nucleotídica y evolución molecular del operón lac mediante herramientas bioinformáticas en Python y R.
+
+### Objetivos específicos
+
 - Graficar una secuencia de ejemplo con genes en ambas orientaciones.
 - Representar el operón *lac* (`lacI`, promotor, `lacZ`, `lacY`, `lacA` y terminador).
 - Analizar el registro [J01636.1 de NCBI](https://www.ncbi.nlm.nih.gov/nuccore/J01636.1): anotaciones, sitios de restricción (EcoRI, BamHI, HindIII, PstI), % GC y GC skew.
