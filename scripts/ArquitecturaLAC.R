@@ -1,5 +1,5 @@
 
-# RECONSTRUCCIÓN DE SIMILITUD ARQUITECTÓNICA DEL OPERÓN LAC Con resultados Empiricos obtenidos de la prueba en Python
+# RECONSTRUCCIÓN DE SIMILITUD ARQUITECTÓNICA DEL OPERÓN LAC Con resultados Empiricos obtenidos de la prueba de escritorio en Python
 
 # 1. CARGA DE LIBRERÍAS
 library(cluster) # Incluido en R base; provee daisy() para matrices con variables mixtas
@@ -78,3 +78,44 @@ axisPhylo()
 
 # Agrega el título descriptivo debajo del eje inferior (side = 1) separado 2.5 líneas
 mtext("Distancia estructural combinada", side = 1, line = 2.5, cex = 0.85)
+
+
+# 4. VISUALIZACIÓN Y GUARDADO DEL FILOGRAMA
+if (!dir.exists("resultados")) {
+  dir.create("resultados", recursive = TRUE)
+}
+
+# Abre el dispositivo gráfico PNG en alta resolución (300 DPI)
+png(
+  filename = "resultados/filograma_arquitectura_lac.png",
+  width = 2400,
+  height = 1600,
+  res = 300
+)
+
+# Configura los márgenes del gráfico en líneas de texto: c(abajo, izquierda, arriba, derecha)
+par(mar = c(4, 1, 3, 1))
+
+plot(
+  arbol_arq,
+  type = "phylogram",        # Muestra ramas con longitud proporcional a la divergencia estructural
+  use.edge.length = TRUE,    # Utiliza las distancias calculadas almacenadas en arbol_arq$edge.length
+  cex = 0.95,                # Escala el tamaño de fuente de las etiquetas al 95%
+  font = 2,                  # Estilo tipográfico en negrita (1 = normal, 2 = negrita, 3 = cursiva)
+  edge.width = 2,            # Grosor de las líneas que conectan los nodos
+  edge.color = "#2B5C8F",    # Color azul para todas las ramas del árbol
+  # Vector de colores para las etiquetas finales según el mecanismo evolutivo de cada especie:
+  # Verde (#1B7837): operón completo | Naranja (#D95F02): pseudogenización por IS1
+  # Morado (#7570B3): deleción de lacA | Rosa (#E7298A): pérdida total | Gris (#666666): outgroup
+  tip.color = c("#1B7837", "#D95F02", "#1B7837", "#7570B3", "#7570B3", "#E7298A", "#666666"),
+  main = "Evolución de la arquitectura del operón lac (Distancia de Gower / NJ)"
+)
+
+# Añade el eje horizontal graduado en la parte inferior para medir la distancia acumulada
+axisPhylo()
+
+# Agrega el título descriptivo debajo del eje inferior (side = 1) separado 2.5 líneas
+mtext("Distancia estructural combinada", side = 1, line = 2.5, cex = 0.85)
+
+# Cierra el dispositivo gráfico y escribe el archivo en disco
+dev.off()

@@ -95,12 +95,12 @@ for (etiqueta in names(especies)) {
   Sys.sleep(0.4)
 }
 
-writeLines(fastas_crudos, "lacZ_sin_alinear.fasta")
+writeLines(fastas_crudos, "data/lacZ_sin_alinear.fasta")
 
 
 # PASO 2: CARGAR EL ALINEAMIENTO YA GUARDADO COMO MATRIZ 2D ('DNAbin')
 
-alineamiento_set <- readDNAStringSet("lacZ_alineado.fasta")
+alineamiento_set <- readDNAStringSet("data/lacZ_alineado.fasta")
 
 # as.matrix() convierte la lista de secuencias en una matriz bidimensional (filas = especies, columnas = pb)
 alineamiento <- as.matrix(as.DNAbin(alineamiento_set))
@@ -134,7 +134,6 @@ soporte_boot <- boot.phylo(
 
 # PASO 4: VISUALIZACIÓN CORREGIDA DEL ÁRBOL FILOGENÉTICO
 
-# Calcular el ancho máximo del árbol para dejar margen derecho suficiente a las etiquetas
 max_x <- max(node.depth.edgelength(arbol_mol))
 n_tips <- length(arbol_mol$tip.label)
 
@@ -158,3 +157,46 @@ nodelabels(boot_pct, frame = "none", adj = c(1.2, -0.4), cex = 0.85, col = "#C44
 
 # Colocar la barra de escala en y = 0.35 (por debajo de la rama inferior, sin tocar el texto)
 add.scale.bar(x = 0, y = 0.35, length = 0.005, cex = 0.85)
+
+# PASO 4: VISUALIZACIÓN Y GUARDADO DEL ÁRBOL FILOGENÉTICO
+
+# Asegura que la carpeta 'resultados' exista en la raíz del proyecto
+if (!dir.exists("resultados")) {
+  dir.create("resultados", recursive = TRUE)
+}
+
+# Calcular el ancho máximo del árbol para dejar margen derecho suficiente a las etiquetas
+max_x <- max(node.depth.edgelength(arbol_mol))
+n_tips <- length(arbol_mol$tip.label)
+
+# Convertir el soporte bootstrap (de 1000 réplicas) a porcentaje (ej. "100%")
+boot_pct <- paste0(round((soporte_boot / 1000) * 100), "%")
+
+# Abre el dispositivo gráfico PNG en alta resolución (300 DPI)
+png(
+  filename = "resultados/filogenia_molecular_lacZ.png",
+  width    = 2600,
+  height   = 1600,
+  res      = 300
+)
+
+par(mar = c(4, 1, 3, 2))
+plot(
+  arbol_mol,
+  cex        = 0.95,
+  font       = 4,                        # Cursiva y negrita (estándar para nombres científicos)
+  edge.width = 2,
+  edge.color = "#2B5C8F",
+  x.lim      = c(0, max_x * 1.25),       # Evita que se recorten nombres largos a la derecha
+  y.lim      = c(0.2, n_tips + 0.5),     # Añade espacio libre debajo de Enterobacter cloacae (y = 1)
+  main       = "Filogenia molecular de lacZ (RefSeq NCBI | Modelo K80 + NJ)"
+)
+
+# Etiquetas de bootstrap en porcentaje sobre cada nodo interno
+nodelabels(boot_pct, frame = "none", adj = c(1.2, -0.4), cex = 0.85, col = "#C44E52")
+
+# Colocar la barra de escala en y = 0.35 (por debajo de la rama inferior, sin tocar el texto)
+add.scale.bar(x = 0, y = 0.35, length = 0.005, cex = 0.85)
+
+# Cierra el dispositivo gráfico y escribe el archivo en disco
+dev.off()
