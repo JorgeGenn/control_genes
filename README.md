@@ -96,8 +96,8 @@ Analizar la arquitectura genómica, composición nucleotídica y evolución mole
 
 | Archivo | Descripción |
 |---|---|
-| `scripts/visual_secuen.ipynb` | Cuaderno de Jupyter con las visualizaciones y análisis genómicos |
-| `scripts/ArquitecturaLAC.R`| Análisis de similitud estructural del operón *lac*|
+| `scripts/visual_secuen.ipynb` | Cuaderno de Jupyter con prueba de escritorio y aplicacion con datos de NCBI con las visualizaciones y análisis genómicos del operón *lac*|
+| `scripts/ArquitecturaLAC.R`| Análisis de similitud estructural del operón *lac* (prueba de escritorio de resultados obtenidos de python)|
 | `scripts/NCBI_arbol_fasta.R` | Script en R para recuperación de secuencias FASTA y análisis filogenético |
 | `cache_refseq/operon_lac.gb` | Registro GenBank J01636.1 de NCBI |
 | `scripts/analisis_codones.py` | Caracterización de las frecuencias de codones |
@@ -162,7 +162,7 @@ Notas:
 
 - El cuaderno incluye un análisis que calcula el % GC y la identidad proteica a partir de registros de NCBI.
 - El esquema inicial del operón y las primeras comparaciones entre organismos conservan coordenadas y valores escritos en el código.
-- `scripts/ArquitecturaLAC.R` usa valores escritos a mano que no coinciden con `data/matriz_arquitectura_lac.csv`; sus resultados están pendientes de actualizar y validar.
+- `scripts/ArquitecturaLAC.R` usa valores descritos en la prueba de escritorio de python, `data/matriz_arquitectura_lac.csv`; datos utilizados de las bases de datos en NCBI para validar los resultados hechos a mano pendientes de verificar y validar con mas organismos.
 
 ## Enlaces
 
