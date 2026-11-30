@@ -11,8 +11,6 @@
 [![Library](https://img.shields.io/badge/Package-dna__features__viewer-2E8B57)](#)
 [![Context](https://img.shields.io/badge/Context-UNIR%20Master's%20Project-green)](#)
 
-**Autores**: Jorge Hurtado Soriano, Estefania Nuñez Sanchez, Javier Alejandro Villegas Aguilar, Alan Brando Díaz de la Barrera.
-
 Proyecto para visualizar y caracterizar secuencias de ADN y la organización del operón lac mediante Python y R, integrando análisis de arquitectura genómica, composición nucleotídica, distribución de codones y comparación entre organismos.
 
 ## Propósito
@@ -164,9 +162,15 @@ Notas:
 
 - El cuaderno incluye un análisis que calcula el % GC y la identidad proteica a partir de registros de NCBI.
 - El esquema inicial del operón y las primeras comparaciones entre organismos conservan coordenadas y valores escritos en el código.
-- `scripts/ArquitecturaLAC.R` usa valores descritos en la prueba de escritorio de python, `data/matriz_arquitectura_lac.csv`; datos utilizados de las bases de datos en NCBI para validar los resultados hechos a mano pendientes de verificar y validar con mas organismos.
+- `scripts/ArquitecturaLAC.R` usa valores descritos en la prueba de escritorio de python, `data/matriz_arquitectura_lac.csv`; datos utilizados de las bases de datos en NCBI para validar los resultados
+-hechos a mano pendientes de verificar y validar con mas organismos.
 
 ## Enlaces
 
 - [Documentación de DNA Features Viewer](https://github.com/Edinburgh-Genome-Foundry/DnaFeaturesViewer)
 - [Documentación de Biopython](https://biopython.org/)
+
+
+
+
+**Autores**: Jorge Hurtado Soriano, Estefania Nuñez Sanchez, Javier Alejandro Villegas Aguilar, Alan Brando Díaz de la Barrera.
