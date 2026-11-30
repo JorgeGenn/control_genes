@@ -9,7 +9,7 @@
 [![Library](https://img.shields.io/badge/Package-Pandas-150458)](#)
 [![Library](https://img.shields.io/badge/Package-NumPy-013243)](#)
 [![Library](https://img.shields.io/badge/Package-dna__features__viewer-2E8B57)](#)
-
+[![Context](https://img.shields.io/badge/Context-UNIR%20Master's%20Project-green)](#)
 
 Proyecto para visualizar y caracterizar secuencias de ADN y la organización del operón lac mediante Python y R, integrando análisis de arquitectura genómica, composición nucleotídica, distribución de codones y comparación entre organismos.
 
