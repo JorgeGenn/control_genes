@@ -1,7 +1,5 @@
 # Visualización del operón *lac*
 
-**Autores**: Jorge Hurtado Soriano, Estefania Nuñez Sanchez, Javier Alejandro Villegas Aguilar, Alan Brando Díaz de la Barrera.
-
 [![Language](https://img.shields.io/badge/Language-Python%203.14-3776AB)](#)
 [![Language](https://img.shields.io/badge/Language-R-276DC3)](#)
 [![Notebook](https://img.shields.io/badge/Notebook-Jupyter-F37626)](#)
@@ -12,6 +10,8 @@
 [![Library](https://img.shields.io/badge/Package-NumPy-013243)](#)
 [![Library](https://img.shields.io/badge/Package-dna__features__viewer-2E8B57)](#)
 [![Context](https://img.shields.io/badge/Context-UNIR%20Master's%20Project-green)](#)
+
+**Autores**: Jorge Hurtado Soriano, Estefania Nuñez Sanchez, Javier Alejandro Villegas Aguilar, Alan Brando Díaz de la Barrera.
 
 Proyecto para visualizar y caracterizar secuencias de ADN y la organización del operón lac mediante Python y R, integrando análisis de arquitectura genómica, composición nucleotídica, distribución de codones y comparación entre organismos.
 
