@@ -1,5 +1,7 @@
 # Visualización del operón *lac*
 
+**Autores**:Jorge Hurtado Soriano, Estefania Nuñez Sanchez, Javier Alejandro Villegas Aguilar, Alan Brando Díaz de la Barrera.
+
 [![Language](https://img.shields.io/badge/Language-Python%203.14-3776AB)](#)
 [![Language](https://img.shields.io/badge/Language-R-276DC3)](#)
 [![Notebook](https://img.shields.io/badge/Notebook-Jupyter-F37626)](#)
