@@ -97,7 +97,7 @@ Analizar la arquitectura genómica, composición nucleotídica y evolución mole
 | Archivo | Descripción |
 |---|---|
 | `scripts/visual_secuen.ipynb` | Cuaderno de Jupyter con prueba de escritorio y aplicacion con datos de NCBI con las visualizaciones y análisis genómicos del operón *lac*|
-| `scripts/ArquitecturaLAC.R`| Análisis de similitud estructural del operón *lac* (prueba de escritorio de resultados obtenidos de python)|
+| `scripts/ArquitecturaLAC.R`| Análisis de similitud arquitectónica del operón lac mediante distancia de Gower y Neighbor-Joining, utilizando los datos obtenidos en Python. |
 | `scripts/NCBI_arbol_fasta.R` | Script en R para recuperación de secuencias FASTA y análisis filogenético |
 | `cache_refseq/operon_lac.gb` | Registro GenBank J01636.1 de NCBI |
 | `scripts/analisis_codones.py` | Caracterización de las frecuencias de codones |
@@ -109,6 +109,9 @@ Analizar la arquitectura genómica, composición nucleotídica y evolución mole
 | `docs/descripcion_datos.md` | Metodología e interpretación de las regiones codificantes |
 | `control_genes.Rproj` | Archivo de configuración del proyecto en RStudio |
 | `renv.lock`, `renv/`,`.Rprofile`| Versiones de los paquetes de R |
+| `resultados/arbol_similitud_arquitectura_lac.png` | Árbol de similitud arquitectónica del operón lac entre seis organismos. |
+| `resultados/matriz_distancias_gower.csv` | Matriz de distancias calculada mediante el coeficiente de Gower. |
+| `resultados/arbol_similitud_arquitectura_lac.nwk` | Árbol de similitud arquitectónica en formato Newick. |
 | `LICENSE` | Licencia GPL-3.0 |
 
 ## Versiones
@@ -152,18 +155,67 @@ Notas:
 - La celda de comparación usa la variable `organismos`, que se define en una celda posterior.
 - La última celda ejecuta `git add`, `commit` y `push`. No la ejecutes si solo quieres ver los análisis.
 
-### Informe en R
+### Análisis en R
 
-1. Abre `control_genes.Rproj` en RStudio.
-2. Ejecuta `renv::restore()` en la consola.
-3. Abre y ejecuta `scripts/ArquitecturaLAC.R`, `scripts/NCBI_arbol_fasta.R`
+1. Abre control_genes.Rproj en RStudio.
+2. Ejecuta renv::restore() en la consola para restaurar las dependencias.
+3. Verifica que existe el archivo data/matriz_arquitectura_lac.csv.
+4. Ejecuta el análisis de similitud arquitectónica:
+
+   r
+   source("scripts/ArquitecturaLAC.R")
+   
+
+El script importa directamente los datos generados en Python, evitando la introducción manual de valores comparativos.
+
+El análisis utiliza siete rasgos:
+
+- Contenido GC (%).
+- Orientación del gen lacI.
+- Identidad proteica de LacI.
+- Identidad proteica de LacZ/LacL.
+- Identidad proteica de LacY.
+- Identidad proteica de LacA.
+- Indicador de elementos de inserción.
+
+Se calcula una matriz de distancias mediante el coeficiente de Gower y se construye un árbol de similitud mediante el algoritmo Neighbor-Joining.
+
+Los resultados se guardan automáticamente en la carpeta resultados/:
+
+- arbol_similitud_arquitectura_lac.png
+- matriz_distancias_gower.csv
+- arbol_similitud_arquitectura_lac.nwk
+
+El árbol se presenta sin enraizar y sin representar proporcionalmente las longitudes de rama, ya que su objetivo es visualizar la similitud arquitectónica entre organismos y no establecer directamente relaciones de ascendencia evolutiva.
+
+### Análisis filogenético molecular
+
+El script scripts/NCBI_arbol_fasta.R permite explorar las relaciones filogenéticas mediante secuencias nucleotídicas. Este análisis es independiente del árbol de similitud arquitectónica y se encuentra pendiente de validación integral.
+
+## Resultados del análisis de similitud arquitectónica
+
+Se integraron los resultados comparativos obtenidos mediante Python con el análisis estadístico realizado en R, utilizando una única matriz de datos procedentes de registros de NCBI RefSeq.
+
+La matriz actual incluye seis organismos y siete rasgos comparativos. La distancia de Gower permite combinar variables numéricas y categóricas, mientras que el algoritmo Neighbor-Joining facilita la representación de las similitudes entre los organismos analizados.
+
+![Árbol de similitud arquitectónica del operón lac](resultados/arbol_similitud_arquitectura_lac.png)
+
+*Figura.* Árbol de similitud arquitectónica del operón lac construido mediante distancia de Gower y Neighbor-Joining.
+
+Los agrupamientos obtenidos representan similitudes entre los rasgos analizados. No constituyen por sí mismos evidencia de parentesco filogenético ni de mecanismos evolutivos específicos.
+
+La ejecución completa del script de R se verificó desde una sesión limpia, sin errores.
 
 ## Limitaciones
 
-- El cuaderno incluye un análisis que calcula el % GC y la identidad proteica a partir de registros de NCBI.
-- El esquema inicial del operón y las primeras comparaciones entre organismos conservan coordenadas y valores escritos en el código.
-- `scripts/ArquitecturaLAC.R` usa valores descritos en la prueba de escritorio de python, `data/matriz_arquitectura_lac.csv`; datos utilizados de las bases de datos en NCBI para validar los resultados
--hechos a mano pendientes de verificar y validar con mas organismos.
+- El esquema inicial del operón y las primeras comparaciones entre organismos conservan coordenadas y valores introducidos manualmente como pruebas de escritorio.
+- El análisis de similitud arquitectónica en R utiliza directamente la matriz de datos generada en Python a partir de registros de NCBI RefSeq.
+- Las identidades proteicas y la ortología de las proteínas seleccionadas requieren validación adicional.
+- Los valores cero de la matriz no deben interpretarse necesariamente como ausencia génica confirmada.
+- Las diferencias en el contenido GC no constituyen por sí solas evidencia de transferencia horizontal de genes.
+- El árbol de similitud arquitectónica no equivale a un árbol filogenético molecular.
+- El número de organismos analizados está limitado por la disponibilidad y selección de los registros genómicos.
+- El análisis filogenético molecular y la reproducibilidad integral del cuaderno de Python requieren validación adicional.
 
 ## Enlaces
 
